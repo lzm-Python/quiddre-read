@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiddre Read · 中文公版书库 · 英文原版</title>
+<style>
+  :root{
+    --bg:#eae3d5;--paper:#fbf8f1;--ink:#241e18;--sub:#7c6d5b;--line:#d6cab4;--accent:#8b3a2f;
+    --ivory:#f4ecd9;--seal:#a63a2c;--c:#5a5348;
+    --bggrad:linear-gradient(#eae3d5,#e6ddcc);--hdr:linear-gradient(#f2ecdf,#eae3d5);
+    --hdr2:linear-gradient(#eae3d5,#e7dfcf);--glow:#f6f1e6;
+  }
+  body.dark{
+    --bg:#181510;--paper:#221d17;--ink:#ddd2c0;--sub:#8e8070;--line:#3a322a;--accent:#c06a5a;
+    --ivory:#2a241c;--seal:#a8443a;
+    --bggrad:linear-gradient(#181510,#131009);--hdr:linear-gradient(#221c16,#1a1510);
+    --hdr2:linear-gradient(#1a1510,#161209);--glow:#2b231a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:
+        radial-gradient(1200px 500px at 15% -10%, var(--glow) 0%, rgba(0,0,0,0) 60%),
+        var(--bggrad);
+       color:var(--ink);font-family:"Songti SC","SimSun","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+       -webkit-font-smoothing:antialiased}
+
+  header{padding:26px 26px 0;border-bottom:1px solid var(--line);
+         background:var(--hdr);position:sticky;top:0;z-index:5;
+         box-shadow:0 1px 0 #fff inset}
+  .brand{display:flex;align-items:flex-end;gap:12px}
+  .mark{width:34px;height:34px;flex:none;background:var(--seal);color:#fdf6e8;font-size:19px;line-height:34px;
+        text-align:center;font-family:"STKaiti","KaiTi",serif;border-radius:2px;
+        box-shadow:0 2px 6px rgba(120,40,30,.28);transform:rotate(-2deg)}
+  h1{margin:0;font-size:23px;letter-spacing:4px;font-weight:600}
+  .sub{color:var(--sub);font-size:12px;letter-spacing:.6px;margin:6px 0 0 46px}
+  .bar{display:flex;gap:10px;margin:14px 0 0;flex-wrap:wrap}
+  input[type=search]{flex:1;min-width:180px;padding:10px 13px;border:1px solid var(--line);background:var(--paper);
+      font-size:14px;font-family:inherit;outline:none;border-radius:2px}
+  input[type=search]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(139,58,47,.07)}
+  select{padding:10px 9px;border:1px solid var(--line);background:var(--paper);font-family:inherit;font-size:13px;border-radius:2px}
+  .cats{display:flex;gap:8px;margin:13px 0 0;overflow-x:auto;padding-bottom:12px;scrollbar-width:thin}
+  .chip{flex:none;padding:6px 14px;border:1px solid var(--line);background:transparent;font-size:13px;
+        letter-spacing:1px;cursor:pointer;color:var(--sub);white-space:nowrap;border-radius:2px;transition:.15s}
+  .chip:hover{border-color:#b9a98d;color:var(--ink)}
+  .chip.on{background:#2b241d;color:#f4ecd9;border-color:#2b241d}
+  .chip b{font-weight:400;opacity:.55;font-size:10.5px;margin-left:4px;font-family:system-ui,sans-serif}
+  .langs{display:flex;gap:4px;margin-left:auto;align-self:center}
+  .langbtn{padding:4px 10px;font-size:12px;border:1px solid var(--line);background:var(--paper);
+        color:var(--sub);cursor:pointer;border-radius:2px;letter-spacing:.5px;line-height:1.2;font-family:inherit}
+  .langbtn:hover{border-color:#b9a98d;color:var(--ink)}
+  .langbtn.on{background:#2b241d;color:#f4ecd9;border-color:#2b241d}
+
+  main{padding:26px 26px 80px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:26px 20px}
+  .card{cursor:pointer;outline:none}
+
+  /* ——— 书封：仿线装书 ——— */
+  .cover{position:relative;aspect-ratio:3/4;border-radius:1px;overflow:hidden;background:var(--c);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 1px 2px rgba(60,45,30,.18),0 6px 16px -6px rgba(60,45,30,.42),
+               inset 0 0 0 1px rgba(255,255,255,.06);
+    transition:transform .18s ease, box-shadow .18s ease}
+  /* 布面纹理 */
+  .cover::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:
+      radial-gradient(circle at 22% 18%,rgba(255,255,255,.10),transparent 55%),
+      radial-gradient(circle at 80% 88%,rgba(0,0,0,.18),transparent 60%),
+      repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),
+      repeating-linear-gradient(0deg,rgba(0,0,0,.03) 0 1px,transparent 1px 3px)}
+  /* 书脊 */
+  .spine{position:absolute;left:0;top:0;bottom:0;width:12px;pointer-events:none;
+    background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,.12) 55%,rgba(255,255,255,.05) 78%,rgba(0,0,0,.22));
+    box-shadow:1px 0 0 rgba(255,255,255,.10) inset}
+  /* 装订线 */
+  .spine i{position:absolute;left:3px;width:6px;height:1px;background:rgba(244,236,217,.35)}
+  /* 书签条 */
+  .label{position:relative;background:linear-gradient(#f7f0de,#efe5cd);color:#2a231b;
+    box-shadow:0 2px 6px rgba(0,0,0,.28),0 0 0 1px rgba(90,60,40,.22);
+    display:flex;align-items:center;justify-content:center;
+    padding:10px 7px;margin-left:9px;margin-top:-2px}
+  .label::after{content:'';position:absolute;inset:3px;border:1px solid rgba(140,60,45,.35);pointer-events:none}
+  .ttl{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:4px;line-height:1.45;
+       overflow:hidden;font-weight:600;font-family:"STKaiti","KaiTi","Songti SC","SimSun",serif}
+  .ttl-lat{font-size:12.5px;line-height:1.55;text-align:center;max-height:100%;overflow:hidden;
+       font-family:Georgia,"Times New Roman",serif;letter-spacing:.5px}
+  /* 朱印 */
+  .seal{position:absolute;right:9px;bottom:9px;width:26px;height:26px;background:rgba(166,58,44,.92);
+    color:#fdf6e8;font-size:11px;line-height:1.05;display:flex;align-items:center;justify-content:center;
+    text-align:center;writing-mode:vertical-rl;letter-spacing:1px;border-radius:1px;transform:rotate(-3deg);
+    box-shadow:0 1px 3px rgba(0,0,0,.3);font-family:"STKaiti","KaiTi",serif;opacity:.95}
+  /* 版本铭 */
+  .imp{position:absolute;left:18px;bottom:9px;font-size:6.5px;letter-spacing:1.6px;color:rgba(247,240,225,.5);
+    font-family:system-ui,sans-serif;text-transform:uppercase}
+
+  .card:hover .cover{transform:translateY(-4px) rotate(-.35deg);
+    box-shadow:0 2px 4px rgba(60,45,30,.2),0 16px 30px -10px rgba(60,45,30,.5)}
+
+  .cap{margin-top:10px}
+  .cap .t{font-size:13.5px;line-height:1.5;height:3em;overflow:hidden;display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;letter-spacing:.3px}
+  .cap .a{font-size:11px;color:var(--sub);margin-top:4px;height:1.3em;overflow:hidden;
+    white-space:nowrap;text-overflow:ellipsis;letter-spacing:.3px}
+
+  .empty{color:var(--sub);padding:70px 0;text-align:center;letter-spacing:1px}
+
+  /* ——— 阅读器 ——— */
+  #reader{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column}
+  #reader.on{display:flex}
+  #rbar{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1px solid var(--line);
+    background:var(--hdr)}
+  #rbar .name{flex:1;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.5px}
+  #prog{font-size:11px;color:var(--sub);font-family:system-ui,sans-serif;min-width:30px;text-align:right;letter-spacing:.5px}
+  button{font-family:inherit;font-size:13px;padding:6px 13px;border:1px solid var(--line);
+    background:var(--paper);color:var(--ink);cursor:pointer;border-radius:2px;transition:.15s}
+  #rbar button{flex:none}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  #rbody{flex:1;overflow:auto;padding:0 18px 120px}
+  #vols{display:none;gap:6px;padding:0 18px 10px;overflow-x:auto;background:var(--hdr2);
+    border-bottom:1px solid var(--line)}
+  #vols .vbtn{flex:none;padding:3px 11px;font-size:12px;letter-spacing:.5px;color:var(--sub);background:transparent}
+  #vols .vbtn.on{background:#2b241d;color:#f4ecd9;border-color:#2b241d}
+  #text{max-width:730px;margin:0 auto;background:var(--paper);padding:44px 46px 60px;margin-top:26px;
+    font-size:19px;line-height:2.08;white-space:pre-wrap;word-break:break-word;text-align:justify;
+    box-shadow:0 1px 3px rgba(60,45,30,.12),0 12px 30px -18px rgba(60,45,30,.4)}
+  #text.hant{font-family:"Songti SC","SimSun","Noto Serif CJK TC",serif}
+  footer{padding:0 26px 28px;color:#9a8b76;font-size:11px;letter-spacing:.4px;line-height:1.9}
+
+  /* ——— 目录抽屉 ——— */
+  #toc{position:fixed;top:0;right:0;bottom:0;width:310px;max-width:84vw;background:var(--paper);
+    border-left:1px solid var(--line);z-index:40;transform:translateX(101%);
+    transition:transform .22s ease;display:flex;flex-direction:column;
+    box-shadow:-10px 0 30px -16px rgba(40,30,20,.45)}
+  #toc.on{transform:none}
+  .tochd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;
+    border-bottom:1px solid var(--line);font-size:12px;letter-spacing:3px;color:var(--sub)}
+  .tochd button{border:0;background:none;font-size:18px;line-height:1;padding:0 4px;color:var(--sub)}
+  #toclist{overflow:auto;padding:4px 0 24px}
+  #toclist button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:0;
+    padding:9px 18px;font-size:13.5px;color:var(--ink);letter-spacing:.3px;line-height:1.55;
+    border-bottom:1px solid rgba(0,0,0,.04)}
+  #toclist button:hover{background:rgba(139,58,47,.09);color:var(--accent)}
+  #toclist button.cur{color:var(--accent);background:rgba(139,58,47,.06)}
+  .ch{scroll-margin-top:80px}
+  @media(max-width:640px){
+    #text{padding:28px 20px 40px;font-size:17.5px;line-height:1.95}
+    main,header{padding-left:14px;padding-right:14px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:20px 12px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="mark">Q</div><h1>Quiddre Read</h1>
+    <div class="langs">
+      <button class="langbtn" data-l="zh">简</button>
+      <button class="langbtn" data-l="hant">繁</button>
+      <button class="langbtn" data-l="en">EN</button>
+    </div>
+  </div>
+  <div class="sub" id="stat">中文公版书库 · 载入书目…</div>
+  <div class="bar">
+    <input type="search" id="q" placeholder="搜书名、作者">
+    <select id="sort">
+      <option value="cat">按分类</option>
+      <option value="title">按书名</option>
+      <option value="chars">按篇幅</option>
+    </select>
+  </div>
+  <div class="cats" id="cats"></div>
+</header>
+<main><div class="grid" id="grid"></div><div class="empty" id="none" style="display:none">没有匹配的书</div></main>
+<footer>Quiddre Read © 2026 Quiddre (LZM) · 全部作品均已进入公有领域 · 文本来自 Project Gutenberg、殆知阁古籍库、古登堡英文原版与自译 · 版次 2026-12-25</footer>
+
+<div id="reader">
+  <div id="rbar">
+    <button id="back">返回</button>
+    <div class="name" id="rtitle"></div>
+    <div class="langs" style="margin-left:0">
+      <button class="langbtn" data-l="zh">简</button>
+      <button class="langbtn" data-l="hant">繁</button>
+      <button class="langbtn" data-l="en">EN</button>
+    </div>
+    <button id="toctog" style="display:none">目录</button>
+    <button id="smaller">A−</button>
+    <button id="bigger">A＋</button>
+    <button id="theme">☾</button>
+    <span id="prog"></span>
+  </div>
+  <div id="vols"></div>
+  <div id="rbody"><div id="text">载入中…</div></div>
+</div>
+
+<div id="toc">
+  <div class="tochd"><span id="tocttl">目录</span><button id="tocclose">×</button></div>
+  <div id="toclist"></div>
+</div>
+
+<script>
+const COLOR = {
+  "经":"#6d5638","史":"#465147","子":"#3f4a5f","集":"#6b4557",
+  "小说":"#8a3a2e","戏曲":"#7a4350","蒙学":"#6d6736","西学":"#3f5766",
+  "译林":"#4b3a56","英文":"#2f4d52","其他":"#57534a"
+};
+const ORDER = ["经","史","子","集","小说","戏曲","蒙学","西学","译林","英文","其他"];
+const I18N = {
+  zh: {
+    sub: '中文公版书库',
+    stat: (n, c, en) => `${n} 部 · 约 ${(c / 1e8).toFixed(1)} 亿字符 · 简／繁／英（英文 ${en} 部）`,
+    search: '搜书名、作者',
+    sCat: '按分类', sTitle: '按书名', sLen: '按篇幅',
+    all: '全部', empty: '没有匹配的书', back: '返回',
+    load: '载入中…', fail: '书目载入失败',
+    both: '译文·原文', vols: n => `共 ${n} 卷`, anon: '佚名',
+    foot: 'Quiddre Read © 2026 Quiddre (LZM) · 全部作品均已进入公有领域 · 文本来自 Project Gutenberg、殆知阁古籍库、古登堡英文原版与自译 · 版次 2026-12-25',
+    cat: { '经':'经','史':'史','子':'子','集':'集','小说':'小说','戏曲':'戏曲','蒙学':'蒙学','西学':'西学','译林':'译林','英文':'英文','其他':'其他','全部':'全部' },
+    lab: { '译文':'译文','原文':'原文','全本':'全本','Original':'原文' },
+    toc: '目录', failText: s => '正文载入失败：' + s
+  },
+  hant: {
+    sub: '中文公版書庫',
+    stat: (n, c, en) => `${n} 部 · 約 ${(c / 1e8).toFixed(1)} 億字符 · 簡／繁／英（英文 ${en} 部）`,
+    search: '搜書名、作者',
+    sCat: '按分類', sTitle: '按書名', sLen: '按篇幅',
+    all: '全部', empty: '沒有匹配的書', back: '返回',
+    load: '載入中…', fail: '書目載入失敗',
+    both: '譯文·原文', vols: n => `共 ${n} 卷`, anon: '佚名',
+    foot: 'Quiddre Read © 2026 Quiddre (LZM) · 全部作品均已進入公有領域 · 文本來自 Project Gutenberg、殆知閣古籍庫、古登堡英文原版與自譯 · 版次 2026-12-25',
+    cat: { '经':'經','史':'史','子':'子','集':'集','小说':'小說','戏曲':'戲曲','蒙学':'蒙學','西学':'西學','译林':'譯林','英文':'英文','其他':'其他','全部':'全部' },
+    lab: { '译文':'譯文','原文':'原文','全本':'全本','Original':'原文' },
+    toc: '目錄', failText: s => '正文載入失敗：' + s
+  },
+  en: {
+    sub: 'Public Domain Library',
+    stat: (n, c, en) => `${n} volumes · ~${(c / 1e6).toFixed(0)}M characters · EN ${en}`,
+    search: 'Search title or author',
+    sCat: 'By category', sTitle: 'By title', sLen: 'By length',
+    all: 'All', empty: 'No matching book', back: 'Back',
+    load: 'Loading…', fail: 'Failed to load catalogue',
+    both: 'Translation + Original', vols: n => `${n} parts`, anon: 'Anonymous',
+    foot: 'Quiddre Read © 2026 Quiddre (LZM) · All works are in the public domain · Texts from Project Gutenberg, Daizhige and our own translations · Edition 2026-12-25',
+    cat: { '经':'Classics','史':'History','子':'Thinkers','集':'Collections','小说':'Fiction','戏曲':'Drama','蒙学':'Primers','西学':'Western','译林':'Translations','英文':'English','其他':'Other','全部':'All' },
+    lab: { '译文':'Translation','原文':'Original','全本':'Full text','Original':'Original' },
+    toc: 'Contents', failText: s => 'Failed to load text: ' + s
+  }
+};
+let lang = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('qr_lang') || 'zh');
+if (!I18N[lang]) lang = 'zh';
+const T = () => I18N[lang];
+let fs = parseInt(localStorage.getItem('qr_fs') || '19', 10);
+if (!(fs >= 14 && fs <= 30)) fs = 19;
+let BOOKS = [], view = [], current = null, curParts = [], curPart = 0,
+    tocMap = [], curToc = -1,
+    cat = decodeURIComponent((new URLSearchParams(location.search).get('cat') || '全部'));
+const QS = new URLSearchParams(location.search);
+const THEME0 = QS.get('theme') || localStorage.getItem('qr_theme');
+if (THEME0 === 'dark') document.body.classList.add('dark');
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+fetch('书目.json?v=' + Date.now(), { cache: 'no-cache' }).then(r => r.json()).then(list => {
+  BOOKS = list;
+  applyLang();
+  render();
+  const bid = QS.get('book');
+  if (bid) open(bid).then(() => {
+    if (QS.get('toc') === '1' && tocMap.length > 1) $('#toc').classList.add('on');
+  });
+}).catch(() => { $('#stat').textContent = T().fail; });
+
+function applyLang() {
+  const t = T();
+  document.documentElement.lang = (lang === 'en') ? 'en' : (lang === 'hant' ? 'zh-Hant' : 'zh-CN');
+  const chars = BOOKS.reduce((a, b) => a + (b.chars || 0), 0);
+  const en = BOOKS.filter(b => b.cat === '英文').length;
+  $('#stat').textContent = t.sub + ' · ' + t.stat(BOOKS.length, chars, en);
+  $('#q').placeholder = t.search;
+  const sel = $('#sort');
+  sel.options[0].text = t.sCat; sel.options[1].text = t.sTitle; sel.options[2].text = t.sLen;
+  $('#none').textContent = t.empty;
+  $('#back').textContent = t.back;
+  $('#toctog').textContent = t.toc;
+  $('#tocttl').textContent = t.toc;
+  $('#theme').textContent = document.body.classList.contains('dark') ? '☀' : '☾';
+  document.querySelector('footer').textContent = t.foot;
+  [...document.querySelectorAll('.langbtn')].forEach(b => b.classList.toggle('on', b.dataset.l === lang));
+  document.querySelectorAll('.langbtn').forEach(b => {
+    const map = { zh: '简', hant: '繁', en: 'EN' };
+    b.textContent = map[b.dataset.l];
+  });
+  buildCats();
+  render();
+}
+
+function buildCats() {
+  const cnt = {};
+  BOOKS.forEach(b => cnt[b.cat] = (cnt[b.cat] || 0) + 1);
+  const items = ["全部"].concat(ORDER.filter(c => cnt[c]));
+  const t = T();
+  $('#cats').innerHTML = items.map(c =>
+    `<div class="chip${c === cat ? ' on' : ''}" data-c="${esc(c)}">${esc(t.cat[c] || c)}${c === '全部' ? '' : `<b>${cnt[c]}</b>`}</div>`
+  ).join('');
+}
+
+function dispTitle(t) {
+  return t
+    .replace(/\s*[—–-]\s*Volume.*$/i, '')
+    .replace(/,?\s*Volume\s*\d+.*$/i, '')
+    .replace(/,?\s*Vol\.?\s*\d+.*$/i, '')
+    .replace(/,?\s*(Complete|Selections?)\b.*$/i, '')
+    .replace(/\s*[—–-]\s*Part\s*\d+.*$/i, '')
+    .replace(/\s*\(.*?\)\s*$/, '')
+    .trim() || t;
+}
+
+function coverOf(b) {
+  const title = dispTitle(b.title);
+  const latin = !/[\u4e00-\u9fff]/.test(title);
+  const c = COLOR[b.cat] || COLOR['其他'];
+  const seal = `<div class="seal">${esc(b.cat || '书')}</div>`;
+  const spine = `<div class="spine"><i style="top:9px"></i><i style="top:32%"></i><i style="top:64%"></i><i style="bottom:9px"></i></div>`;
+  const imp = `<div class="imp">Quiddre Read</div>`;
+  if (latin) {
+    const t = title.length > 46 ? title.slice(0, 44) + '…' : title;
+    return `<div class="cover" style="--c:${c}">${spine}
+      <div class="label" style="padding:16px 12px"><div class="ttl-lat">${esc(t)}</div></div>
+      ${seal}${imp}</div>`;
+  }
+  const n = title.length;
+  const cols = n <= 7 ? 1 : n <= 15 ? 2 : 3;
+  const per = Math.ceil(n / cols);
+  const size = Math.max(11, Math.min(23, (156 / per - 4) / 1.45));
+  const colH = Math.min(158, Math.round(per * (size * 1.45 + 4)));
+  const shown = n > 18 ? title.slice(0, 17) + '…' : title;
+  return `<div class="cover" style="--c:${c}">${spine}
+    <div class="label" style="padding:${n > 10 ? 9 : 12}px 8px;max-height:88%">
+      <div class="ttl" style="font-size:${size}px;height:${colH}px">${esc(shown)}</div></div>
+    ${seal}${imp}</div>`;
+}
+
+function render() {
+  const q = $('#q').value.trim().toLowerCase();
+  const mode = $('#sort').value;
+  view = BOOKS.filter(b =>
+    (cat === '全部' || b.cat === cat) &&
+    (!q || b.title.toLowerCase().includes(q) || (b.author || '').toLowerCase().includes(q)));
+  if (mode === 'chars') view.sort((a, b) => (b.chars || 0) - (a.chars || 0));
+  else if (mode === 'title') view.sort((a, b) => a.title.localeCompare(b.title, 'zh'));
+  else view.sort((a, b) => (ORDER.indexOf(a.cat) - ORDER.indexOf(b.cat)) ||
+                             a.title.localeCompare(b.title, 'zh'));
+
+  $('#grid').innerHTML = view.map(b => {
+    const clean = dispTitle(b.title);
+    const nPart = b.parts ? b.parts.length : 1;
+    const vol = b.source === '自译' ? T().both : (nPart > 1 ? T().vols(nPart) : '');
+    return `<div class="card" data-id="${esc(b.id)}">
+      ${coverOf(b)}
+      <div class="cap"><div class="t">${esc(clean)}</div>
+      <div class="a">${esc((b.author || '').replace(/^〔[^〕]*〕/, '').replace(/[,，].*$/, '') || T().anon)}${vol ? ` · ${esc(vol)}` : ''}</div></div>
+    </div>`;
+  }).join('');
+  $('#none').style.display = view.length ? 'none' : 'block';
+}
+
+$('#cats').addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (!c) return;
+  cat = c.dataset.c;
+  [...document.querySelectorAll('.chip')].forEach(x => x.classList.toggle('on', x === c));
+  render();
+});
+$('#grid').addEventListener('click', e => {
+  const c = e.target.closest('.card'); if (c) open(c.dataset.id);
+});
+$('#q').addEventListener('input', render);
+$('#sort').addEventListener('change', render);
+
+async function open(id) {
+  current = BOOKS.find(x => String(x.id) === String(id)); if (!current) return;
+  curParts = current.parts && current.parts.length
+    ? current.parts
+    : [{ label: '全本', file: current.file, file_hant: current.file_hant }];
+  curPart = 0;
+  renderVols();
+  $('#reader').classList.add('on');
+  document.body.style.overflow = 'hidden';
+  await load();
+}
+function renderVols() {
+  const el = $('#vols');
+  const lab = p => (T().lab[p.label] || p.label);
+  $('#rtitle').textContent = current.title + (curParts.length > 1 ? `　${lab(curParts[curPart])}` : '');
+  if (curParts.length < 2) { el.style.display = 'none'; el.innerHTML = ''; return; }
+  el.style.display = 'flex';
+  el.innerHTML = curParts.map((p, i) =>
+    `<button class="vbtn${i === curPart ? ' on' : ''}" data-i="${i}">${esc(lab(p))}</button>`).join('');
+}
+$('#vols').addEventListener('click', e => {
+  const b = e.target.closest('.vbtn'); if (!b) return;
+  curPart = +b.dataset.i; renderVols(); load();
+});
+let WIDE = false;
+async function load() {
+  if (!current) return;
+  $('#text').textContent = T().load;
+  $('#text').classList.toggle('hant', lang === 'hant');
+  $('#text').style.fontSize = fs + 'px';
+  const p = curParts[curPart] || {};
+  const src = (lang === 'hant') ? (p.file_hant || p.file) : p.file;
+  WIDE = src.indexOf('译文') === 0 || src.indexOf('译文/') >= 0;
+  try {
+    const r = await fetch(encodeURI(src));
+    if (!r.ok) throw new Error(r.status);
+    renderText(clean(await r.text()));
+    restorePos();
+  } catch (e) {
+    tocMap = [];
+    $('#toctog').style.display = 'none';
+    $('#text').textContent = T().failText(src);
+    $('#prog').textContent = '';
+  }
+}
+
+// —— 章节识别 ——
+function isHead(s) {
+  if (lang === 'en') {
+    return /^(CHAPTER|Chapter|BOOK|Book|PART|Part|ACT|Scene|SCENE|STAVE|Stave|PROLOGUE|EPILOGUE|SECTION|CANTO|PREFACE|INTRODUCTION|CONTENTS|AFTERWORD|Appendix|APPENDIX)\b/.test(s)
+      && s.length <= 90;
+  }
+  if (s.length > 44) return false;
+  if (WIDE && s.length >= 3 && s.length <= 30 && /^[\u4e00-\u9fa5]+$/.test(s)) return true;
+  if (/^[〇零一二三四五六七八九十百0-9]{1,4}[、.．]?$/.test(s)) return true;
+  if (/^[一二三四五六七八九十]{1,3}[、.．]?[ 　]+\S.{0,30}$/.test(s) && !/[，。；：？！,;:?!]/.test(s)) return true;
+  return /^(第[〇零一二三四五六七八九十百千万两0-9]{1,6}[回章節节卷篇部集讲]|卷[〇零一二三四五六七八九十百]{1,4}|序章|序言|自序|原序|译者序|譯者序|楔子|引子|尾声|尾聲|后记|後記|附录|附錄|前言|导读|導讀|跋)/.test(s);
+}
+
+function renderText(txt) {
+  const lines = txt.replace(/\r\n?/g, '\n').split('\n');
+  const out = [];
+  tocMap = [];
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i], s = line.trim();
+    const blankBefore = i === 0 || !lines[i - 1].trim();
+    const blankAfter = i === lines.length - 1 || !lines[i + 1].trim();
+    if (s && isHead(s) && (blankBefore || blankAfter)) {
+      const id = 'ch' + tocMap.length;
+      tocMap.push({ id, text: s.length > 70 ? s.slice(0, 68) + '…' : s });
+      out.push(`<span class="ch" id="${id}">${esc(line)}</span>`);
+    } else out.push(esc(line));
+  }
+  $('#text').innerHTML = out.join('\n');
+  const many = tocMap.length >= 2;
+  $('#toctog').style.display = many ? '' : 'none';
+  $('#toclist').innerHTML = many
+    ? tocMap.map((c, i) => `<button data-i="${i}" data-id="${c.id}">${esc(c.text)}</button>`).join('')
+    : '';
+  curToc = -1;
+  if (!many) $('#toc').classList.remove('on');
+}
+
+// —— 阅读进度 ——
+function progKey() { return `qr_pg_${current.id}_${curPart}_${lang}`; }
+function restorePos() {
+  const rb = $('#rbody');
+  let v = 0;
+  try { v = parseFloat(localStorage.getItem(progKey()) || '0') || 0; } catch (e) { v = 0; }
+  requestAnimationFrame(() => {
+    const max = rb.scrollHeight - rb.clientHeight;
+    rb.scrollTop = (v > 0.008 && v < 0.995 && max > 0) ? Math.round(max * v) : 0;
+    updateProg();
+  });
+}
+function updateProg() {
+  const rb = $('#rbody'), max = rb.scrollHeight - rb.clientHeight;
+  $('#prog').textContent = max > 200 ? Math.min(100, Math.round(rb.scrollTop / max * 100)) + '%' : '';
+}
+let saveT = null;
+$('#rbody').addEventListener('scroll', () => {
+  updateProg();
+  if (!current) return;
+  clearTimeout(saveT);
+  saveT = setTimeout(() => {
+    const rb = $('#rbody'), max = rb.scrollHeight - rb.clientHeight;
+    if (max > 300) { try { localStorage.setItem(progKey(), (rb.scrollTop / max).toFixed(4)); } catch (e) {} }
+  }, 500);
+  if (tocMap.length) {
+    const rb = $('#rbody'), top = rb.getBoundingClientRect().top + 14;
+    let k = -1;
+    for (let i = 0; i < tocMap.length; i++) {
+      const el = document.getElementById(tocMap[i].id);
+      if (el && el.getBoundingClientRect().top <= top) k = i; else break;
+    }
+    if (k !== curToc) {
+      curToc = k;
+      [...$('#toclist').children].forEach((b, i) => b.classList.toggle('cur', i === k));
+    }
+  }
+});
+function clean(t) {
+  let body = t.replace(/\r\n?/g, '\n');
+  const s = t.indexOf('*** START OF THE PROJECT GUTENBERG EBOOK');
+  const e = t.indexOf('*** END OF THE PROJECT GUTENBERG EBOOK');
+  if (s > -1 && e > s) body = t.slice(t.indexOf('\n', s) + 1, e);
+  // 去掉插图占位与图注块（英文原版常见；限制长度，避免吞掉正文）
+  body = body.replace(/\[Illustration[^\]]{0,300}\]/g, '');
+  const lines = body.split('\n');
+  const META = /^(Produced by|E-?text|Transcriber|Project Gutenberg|Title:|Author:|Release [Dd]ate|Language:|Character set|Credits|Most recently updated|Updated editions|Copyright|This eBook|\*\*\*)/i;
+  let i = 0;
+  while (i < 40 && i < lines.length) {
+    const l = lines[i].trim();
+    if (!l || META.test(l)) { i++; continue; }
+    break;
+  }
+  // 殆知阁开头常是书名／作者／版本说明
+  let j = i;
+  const norm = s2 => s2.replace(/[《》〈〉\s　]/g, '');
+  if (current && lines[j] && norm(lines[j]) === norm(current.title)) j++;
+  while (j < i + 4 && j < lines.length) {
+    const l = lines[j].trim();
+    if (!l) { j++; continue; }
+    if (/^(版本|作者|校注|底本)/.test(l) || (l.length <= 12 && !/[。，；：、]/.test(l))) { j++; continue; }
+    break;
+  }
+  // 英文原版：跳过书名页／目录等短行，直到章节标题或正文长段
+  const english = current && !/[\u4e00-\u9fff]/.test(current.title || '');
+  if (english) {
+    let k = j, hop = 0;
+    while (k < lines.length && hop < 160) {
+      const l = lines[k].trim();
+      if (l.length > 60 || /^(CHAPTER|Chapter|BOOK|PART|ACT|SCENE|PROLOGUE|EPILOGUE)\b/.test(l)) break;
+      k++; hop++;
+    }
+    if (hop < 160) j = k;
+    // 若前面是序言／导读，尽量从第一章正文起
+    const lim = Math.min(lines.length, Math.round(lines.length * 0.4));
+    for (let m = 0; m < lim; m++) {
+      if (/^(CHAPTER|Chapter|BOOK|PART)\s+(I|1)\b/.test(lines[m].trim())) { j = m; break; }
+    }
+  }
+  let out = lines.slice(j).join('\n').trim();
+  if (english) {
+    // 英文原版逐行硬换行，重排为整段
+    out = out.split(/\n\s*\n/)
+      .map(p => p.replace(/\n/g, ' ').replace(/[ \t]+/g, ' ').trim())
+      .filter(p => p)
+      .join('\n\n');
+  }
+  return out;
+}
+$('#back').onclick = () => {
+  $('#reader').classList.remove('on');
+  $('#toc').classList.remove('on');
+  document.body.style.overflow = '';
+};
+function applyFs() { $('#text').style.fontSize = fs + 'px'; try { localStorage.setItem('qr_fs', fs); } catch (e) {} }
+$('#bigger').onclick = () => { fs = Math.min(30, fs + 2); applyFs(); };
+$('#smaller').onclick = () => { fs = Math.max(14, fs - 2); applyFs(); };
+
+$('#toctog').onclick = () => $('#toc').classList.toggle('on');
+$('#tocclose').onclick = () => $('#toc').classList.remove('on');
+$('#toclist').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const el = document.getElementById(b.dataset.id); if (!el) return;
+  const rb = $('#rbody');
+  const top = el.getBoundingClientRect().top - rb.getBoundingClientRect().top + rb.scrollTop - 18;
+  rb.scrollTo({ top, behavior: 'smooth' });
+  $('#toc').classList.remove('on');
+});
+
+$('#theme').onclick = () => {
+  const dark = document.body.classList.toggle('dark');
+  try { localStorage.setItem('qr_theme', dark ? 'dark' : 'light'); } catch (e) {}
+  $('#theme').textContent = dark ? '☀' : '☾';
+};
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('.langbtn'); if (!b) return;
+  lang = b.dataset.l; localStorage.setItem('qr_lang', lang);
+  applyLang();
+  if ($('#reader').classList.contains('on')) { renderVols(); load(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if ($('#toc').classList.contains('on')) $('#toc').classList.remove('on');
+    else $('#back').click();
+  }
+});
+</script>
+</body>
+</html>
+

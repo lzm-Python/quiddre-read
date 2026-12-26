@@ -1,0 +1,10 @@
+added 9 total 815
+('en-514', 'Little Women', 815060, '“Christmas won’t be Christmas without any presents')
+('en-730', 'Oliver Twist', 730324, 'I TREATS OF THE PLACE WHERE OLIVER TWIST WAS BORN ')
+('en-766', 'David Copperfield', 1570727, 'AFFECTIONATELY INSCRIBED TO THE HON. Mr. AND Mrs. ')
+('en-73', 'The Red Badge of Courage', 210766, 'Chapter I.||The cold passed reluctantly from the e')
+('en-62', 'A Princess of Mars', 301234, 'I sought out Dejah Thoris in the throng of departi')
+('en-78', 'Tarzan of the Apes', 391001, 'CHAPTER I. Out to Sea||I had this story from one w')
+('en-2852', 'The Hound of the Baskervilles', 257566, 'It was to your account of a West-Country legend th')
+('en-160', 'The Awakening', 293841, 'The Awakening and Selected Short Stories||by Kate ')
+('en-863', 'The Mysterious Affair at Styles', 261154, 'CHAPTER I. I GO TO STYLES||The intense interest ar')

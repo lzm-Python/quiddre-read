@@ -1,0 +1,13 @@
+drop 1 1023.txt | A Chancery judge once had the kindness to inform me, as one 
+drop 1 11.txt | Alice was beginning to get very tired of sitting by her sist
+drop 1 1184.txt | On the 24th of February, 1815, the look-out at Notre-Dame de
+drop 1 12.txt | One thing was certain, that the _white_ kitten had had nothi
+drop 1 1232.txt | _ Nicolo Machiavelli, born at Florence on 3rd May 1469. From
+drop 1 1257.txt | On the first Monday of the month of April, 1625, the market 
+drop 1 16.txt | All children, except one, grow up. They soon know that they 
+drop 1 45.txt | MRS. Rachel Lynde lived just where the Avonlea main road dip
+drop 1 5230.txt | The stranger came early in February, one wintry day, through
+drop 36 74.txt | Tom Sawyer||Tom at Home||Aunt Polly Beguiled||A Good Opportu
+drop 1 98.txt | It was the best of times, it was the worst of times, it was 
+drop 1 996.txt | In a village of La Mancha, the name of which I have no desir
+done
