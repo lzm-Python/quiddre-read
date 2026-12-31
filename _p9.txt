@@ -1,0 +1,18 @@
+== 766 len 1932736
+   head: 'AFFECTIONATELY INSCRIBED TO THE HON. Mr. AND Mrs. RICHARD WATSON, OF ROCKINGHAM, NORTHAMPTONSHIRE.\n\nCONTENTS\n\nI. I Am Born II. I Observe III. I Have a Change IV'
+    CHAPTER I -> -1
+    I AM BORN -> 5125
+    I Am Born -> 113
+== 62 len 369513
+   head: 'I sought out Dejah Thoris in the throng of departing chariots. She drew upon the marble floor the first map of the Barsoomian territory I had ever seen. The old'
+    CHAPTER I -> 6764
+    I am a very old man -> 6796
+    I AM A VERY OLD -> -1
+== 160 len 359288
+   head: 'The Awakening and Selected Short Stories\n\nby Kate Chopin\n\nContents\n\nTHE AWAKENING I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI XX'
+    A green and yellow parrot -> 430
+    A GREEN AND YELLOW -> -1
+== 2852 len 318299
+   head: 'It was to your account of a West-Country legend that this tale owes its inception. For this and for your help in the details all thanks.\n\nYours most truly,\n\nA. '
+    Mr. Sherlock Holmes -> 217
+    CHAPTER I -> -1

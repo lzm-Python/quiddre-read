@@ -1,0 +1,7 @@
+trim 1023.txt drop 1 | now: PREFACE||A Chancery judge once had the kindness to inform me
+trim 12.txt drop 1 | now: CHAPTER I. Looking-Glass house||One thing was certain, that 
+trim 1232.txt drop 2 | now: THE LIFE OF CASTRUCCIO CASTRACANI OF LUCCA||_ Nicolo Machiav
+trim 145.txt drop 8 | now: FINALE.||PRELUDE.||Who that cares much to know the history o
+trim 1998.txt drop 1 | now: INTRODUCTION BY MRS FORSTER-NIETZSCHE.||THUS SPAKE ZARATHUST
+trim 2147.txt drop 1 | now: This stanza from “The Raven” was recommended by James Russel
+1998 -> When Zarathustra was thirty years old, he left his home and 

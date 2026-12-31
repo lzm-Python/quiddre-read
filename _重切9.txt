@@ -1,0 +1,128 @@
+==================================================================
+107 ok 626057 us 156
+HEAD: CHAPTER I\nDescription of Farmer Oak—An Incident\n\nWhen Farmer Oak smiled, the corners of his mouth spread till they were\nwithin an unimportant distance of his ears, his eyes were reduced to\nchinks, and
+TAIL: ion of the unintelligible\n expression, “as the Devil said to the Owl,” used by the natives.\n\n [2] The local tower and churchyard do not answer precisely to the\n foregoing description.\n\n [3] W. Barnes\n
+==================================================================
+143 ok 533522 us 132
+HEAD: I.\n\nOne evening of late summer, before the nineteenth century had reached\none-third of its span, a young man and woman, the latter carrying a\nchild, were approaching the large village of Weydon-Priors
+TAIL: , when the one to whom such unbroken\ntranquility had been accorded in the adult stage was she whose youth\nhad seemed to teach that happiness was but the occasional episode in a\ngeneral drama of pain.\n
+==================================================================
+2369 ok 563277 us 0
+HEAD: One of Ours\n\nby Willa Cather\n\nBook One: On Lovely Creek\n\nI.\n\nClaude Wheeler opened his eyes before the sun was up and\nvigorously shook his younger brother, who lay in the other half\nof the same bed.\n\n
+TAIL: eler always feels that God is near,--but\nMahailey is not troubled by any knowledge of interstellar spaces,\nand for her He is nearer still,--directly overhead, not so very\nfar above the kitchen stove.\n
+==================================================================
+69730 ok 318249 us 0
+HEAD: PROLOGUE\n\nAT ROME\n\nONE summer evening in the year 1848, three Cardinals and a missionary\nBishop from America were dining together in the gardens of a villa in\nthe Sabine hills, overlooking Rome. The v
+TAIL: id not kneel prayed in their hearts. Eusabio and the\nTesuque boys went quietly away to tell their people; and the next\nmorning the old Archbishop lay before the high altar in the church he\nhad built.\n
+==================================================================
+1056 START-MISS 628709 us 320
+HEAD: [Illustration]\n\nMartin Eden\n\nby Jack London\n\nContents\n\n CHAPTER I. \n CHAPTER II. \n CHAPTER III. \n CHAPTER IV. \n CHAPTER V. \n CHAPTER VI. \n CHAPTER VII. \n CHAPTER VIII. \n CHAPTER IX. \n CHAPTER X. \n CHA
+TAIL: he was falling down a vast\nand interminable stairway. And somewhere at the bottom he fell into\ndarkness. That much he knew. He had fallen into darkness. And at the\ninstant he knew, he ceased to know.\n
+==================================================================
+910 ok 323512 us 40
+HEAD: PART I\n\nCHAPTER I\nTHE TRAIL OF THE MEAT\n\nDark spruce forest frowned on either side the frozen waterway. The\ntrees had been stripped by a recent wind of their white covering of\nfrost, and they seemed t
+TAIL: e gods,\nhe betrayed a trifle of his old self-consciousness and awkwardness.\nThis passed away as the puppies’ antics and mauling continued, and he\nlay with half-shut patient eyes, drowsing in the sun.\n
+==================================================================
+1164 ok 409735 us 126
+HEAD: FOREWORD\n I. MY EAGLE\n II. CHALLENGES\n III. JACKSON’S ARM\n IV. SLAVES OF THE MACHINE\n V. THE PHILOMATHS\n VI. ADUMBRATIONS\n VII. THE BISHOP’S VISION\n VIII. THE MACHINE BREAKERS\n IX. THE MATHEMATICS OF 
+TAIL: e regretted that\n she did not live to complete her narrative, for then, undoubtedly,\n would have been cleared away the mystery that has shrouded for seven\n centuries the execution of Ernest Everhard.\n
+==================================================================
+60097 ok 406521 us 12
+HEAD: FOREWORD\n\nDid you ever have a notion of this kind—there is an orange, or say an\napple, lying on a table before you. You put out your hand to take it.\nPerhaps you eat it, make it a part of your physica
+TAIL: ellows as himself.\n\n                                THE END\n\n                           PRINTED IN U.S.A.\n\n ● Transcriber’s Notes:\n    ○ Missing or obscured punctuation was silently corrected.\n    ○ \n
+==================================================================
+11696 ok 347668 us 0
+HEAD: THE DAWN OF THE FOOD.\n\nTHE FOOD OF THE GODS.\n\nCHAPTER THE FIRST.\n\nTHE DISCOVERY OF THE FOOD.\n\nI.\n\nIn the middle years of the nineteenth century there first became\nabundant in this strange world of our
+TAIL: , and he was no more than a great black outline against the starry\nsky--a great black outline that threatened with one mighty gesture the\nfirmament of heaven and all its multitude of stars.\n\nTHE END.\n
+==================================================================
+12163 ok 358574 us 0
+HEAD:                            THE SLEEPER AWAKES\n\n              A Revised Edition of "When the Sleeper Wakes"\n\n                               H.G. WELLS\n\n                                  1899\n\nPREFACE T
+TAIL:  dream! Yet surely he would meet her. She at least was real.\nShe was real. He would wake and meet her.\n\nAlthough he could not look at it, he was suddenly aware that the earth\nwas very near.\n\nTHE END.\n
+==================================================================
+1047 START-MISS 684820 us 0
+HEAD: THE NEW MACHIAVELLI\n\nby H. G. Wells\n\nCONTENTS\n\n     BOOK THE FIRST\n\n     THE MAKING OF A MAN\n\n     I.   CONCERNING A BOOK THAT WAS NEVER WRITTEN\n     II.  BROMSTEAD AND MY FATHER\n     III. SCHOLASTIC\n
+TAIL: thing stirred within me.\n\n“ISABEL!” I whispered.\n\nShe made no sign.\n\n“Isabel!” I repeated, and then crossed over to her and crept closely to\nher, put my arm about her, and drew her wet cheek to mine.\n
+==================================================================
+11640 START-MISS 310129 us 0
+HEAD: LOVE AND MR. LEWISHAM\n\nBy\n\nH. G. WELLS\n\n[Illustration: "Why on earth did you put my roses here?" he asked.]\n\n[Illustration]\n\nCONTENTS\n\n     I. INTRODUCES MR. LEWISHAM\n    II. "AS THE WIND BLOWS"\n   II
+TAIL: ed out\nhis hand and dropped them into that new waste-paper basket Ethel had\nbought for him.\n\nTwo pieces fell outside the basket. He stooped, picked them up, and\nput them carefully with their fellows.\n
+==================================================================
+1264 START-MISS 262630 us 454
+HEAD: THE WHEELS OF CHANCE;\nA BICYCLING IDYLL\n\nBy H.G. Wells\n\n1896\n\nTo\nMY DEAR MOTHER\n\nCONTENTS\n\n  CHAPTER I. THE PRINCIPAL CHARACTER IN THE STORY\n  CHAPTER II\n  CHAPTER III\n  CHAPTER IV. THE RIDING FORTH O
+TAIL: ast,” you hear; and “splendid weather—splendid.”\nHe sighs. “Yes—swapped him off for a couple of sovs. It’s a juiced good\nmachine.”\n\nThe gate closes upon him with a slam, and he vanishes from our ken.\n
+==================================================================
+76323 ok 256465 us 1248
+HEAD: PREFACE TO SAINT JOAN\n\n                  Joan the Original and Presumptuous.\n\nJoan of Arc, a village girl from the Vosges, was born about 1412; burnt\nfor heresy, witchcraft, and sorcery in 1431; rehab
+TAIL: gather into a white radiance\ndescending on Joan. The hour continues to strike._\n\nJOAN. O God that madest this beautiful earth, when will it be ready to\nreceive Thy saints? How long, O Lord, how long?\n
+==================================================================
+3329 ok 171477 us 0
+HEAD: ACT I\n\nAn October night on the Syrian border of Egypt towards the end of the\nXXXIII Dynasty, in the year 706 by Roman computation, afterwards\nreckoned by Christian computation as 48 B.C. A great radia
+TAIL: hat baffled its intention of changing the world. But\nthese are bound up in all philosophies of creation as opposed to\ncosmism. They may therefore be regarded as the price we pay for\npopular religion.\n
+==================================================================
+13084 ok 513870 us 0
+HEAD: PREFACE\n\nThe Infidel Half Century\n\nTHE DAWN OF DARWINISM\n\nOne day early in the eighteen hundred and sixties, I, being then a\nsmall boy, was with my nurse, buying something in the shop of a petty\nnewsa
+TAIL: t, my seed shall one day fill it and master\nits matter to its uttermost confines. And for what may be beyond, the\neyesight of Lilith is too short. It is enough that there is a beyond.\n[She vanishes].\n
+==================================================================
+1097 ok 157837 us 88
+HEAD: MRS WARREN’S PROFESSION\n\nby George Bernard Shaw\n\n1894\n\nWith The Author’s Apology (1902)\n\nTHE AUTHOR’S APOLOGY\n\nMrs Warren’s Profession has been performed at last, after a delay of\nonly eight years; an
+TAIL: d goodbye, Frank. [She tears the note up and tosses\nthe pieces into the wastepaper basket without a second thought. Then\nshe goes at her work with a plunge, and soon becomes absorbed in its\nfigures].\n
+==================================================================
+3638 ok 128769 us 1420
+HEAD: ACT I\n\nAt the most wretched hour between a black night and a wintry morning in\nthe year 1777, Mrs. Dudgeon, of New Hampshire, is sitting up in the\nkitchen and general dwelling room of her farm house o
+TAIL:  occurred, like most\nstories invented by dramatists; but I cannot produce any documents.\nMajor Swindon’s name is invented; but the man, of course, is real.\nThere are dozens of him extant to this day.\n
+==================================================================
+470 ok 293435 us 0
+HEAD: I. Introductory Remarks on the Importance of Orthodoxy\n\nNothing more strangely indicates an enormous and silent evil of modern\nsociety than the extraordinary use which is made nowadays of the word\n“or
+TAIL:  We shall fight for visible\nprodigies as if they were invisible.  We shall look on the impossible\ngrass and the skies with a strange courage. We shall be of those who\nhave seen and yet have believed.\n
+==================================================================
+65688 ok 484715 us 146
+HEAD: INTRODUCTION\n\nTHE PLAN OF THIS BOOK\n\nThere are two ways of getting home; and one of them is to stay there.\nThe other is to walk round the whole world till we come back to the same\nplace; and I tried t
+TAIL: trictly relative; I may say that the Pyramids are plainer\nthan the tracks of the desert, without denying that wiser men than I may\nsee tracks in what is to me the trackless sand.\n\nTranscriber's Note:\n
+==================================================================
+59239 ok 402041 us 0
+HEAD: A SERMON ON INNS                             11\n             II. THE END OF OLIVE ISLAND                      21\n            III. THE SIGN OF “THE OLD SHIP”                   32\n             IV. THE I
+TAIL: ill last,” and she wept.\n\n“I understand,” said Joan, and kissed her cousin, not without tears of\nher own.\n\n ● Transcriber’s Notes:\n    ○ Missing or obscured punctuation was silently corrected.\n    ○ \n
+==================================================================
+557 ok 252384 us 0
+HEAD: WELAND'S SWORD\n\nPuck's Song\n\n  See you the dimpled track that runs,\n  All hollow through the wheat?\n  O that was where they hauled the guns\n  That smote King Philip's fleet!\n\n  See you our little mill
+TAIL: d Love to all men 'neath the sun!\n\n  Land of our Birth, our faith, our pride,\n  For whose dear sake our fathers died;\n  O Motherland, we pledge to thee\n  Head, heart and hand through the years to be!\n
+==================================================================
+3006 ok 306569 us 648
+HEAD: STALKY & CO.\n\nBy Rudyard Kipling\n\n     “Let us now praise famous men”--\n      Men of little showing--\n     For their work continueth,\n     And their work continueth,\n      Greater than their knowing.\n
+TAIL: or the whole thing? You\nneedn’t laugh. Who wrote ‘Aladdin now has got his wife’--eh?”\n\n“What’s that got to do with it?” said Tertius.\n\n“Everything,” said I.\n\n“Prove it,” said the Infant.\n\nAnd I have.\n
+==================================================================
+21249 ok 870181 us 310
+HEAD: CLAYHANGER\n\nBY ARNOLD BENNETT\n\nVOLUME ONE, CHAPTER ONE.\n\nBOOK ONE--HIS VOCATION.\n\nTHE LAST OF A SCHOOLBOY.\n\nEdwin Clayhanger stood on the steep-sloping, red-bricked canal bridge,\nin the valley between
+TAIL: rious loyalty.  He thought of the\nyounger Edwin whom she had kissed into rapture, as of a boy too\ninexperienced in sorrow to appreciate this Hilda.  He braced himself to\nthe exquisite burden of life.\n
+==================================================================
+10658 ok 504207 us 296
+HEAD: BOOK I\nHER START IN LIFE\n\nCHAPTER I\nAN EVENT IN MR. SKELLORN'S LIFE\n\nI\n\nThe Lessways household, consisting of Hilda and her widowed mother, was\ntemporarily without a servant. Hilda hated domestic work
+TAIL:  reason, and irradiate her\nstarless soul.\n\nNOTE:--_The later history of Hilda Lessways and Edwin Clayhanger will\nform the theme of another novel._\n\nFootnote 1:   See the author's novel, _Clayhanger_.\n
+==================================================================
+1463 ok 278220 us 176
+HEAD: THE PRIVATE PAPERS OF HENRY RYECROFT\n\nPREFACE\n\nThe name of Henry Ryecroft never became familiar to what is called the\nreading public.  A year ago obituary paragraphs in the literary papers\ngave such a
+TAIL: task duly completed--a piece of biography; faulty enough, but good as I\ncould make it--and, with no thought but one of contentment, welcome the\nrepose to follow when I have breathed the word "Finis."\n
+==================================================================
+283 ok 435788 us 4
+HEAD: THE REEF\n\nby Edith Wharton\n\nBOOK I\n\nI\n\n“Unexpected obstacle. Please don’t come till thirtieth. Anna.”\n\nAll the way from Charing Cross to Dover the train had hammered the words\nof the telegram into Geo
+TAIL: pened it\nshe heard her hostess crying after her: “Jimmy! Do you hear me? Jimmy\nBRANCE!” and then, there being no response from the person summoned: “DO\ntell him he must go and call the lift for you!”\n
+==================================================================
+2948 ok 224574 us 0
+HEAD: WHERE ANGELS FEAR TO TREAD\n\nBy E. M. Forster\n\nChapter 1\n\nThey were all at Charing Cross to see Lilia off--Philip, Harriet, Irma,\nMrs. Herriton herself. Even Mrs. Theobald, squired by Mr. Kingcroft,\nha
+TAIL: ess, for he had made her life\nendurable. At that moment the train entered the San Gothard tunnel. They\nhurried back to the carriage to close the windows lest the smuts should\nget into Harriet’s eyes.\n
+==================================================================
+2604 ok 425622 us 146
+HEAD: Part 1 — Cambridge\n\nI\n\n“The cow is there,” said Ansell, lighting a match and holding it out\nover the carpet. No one spoke. He waited till the end of the match fell\noff. Then he said again, “She is the
+TAIL: assed over the land—passed, and the silence returned. One thing\nremained that a man of his sort might do. He bent down reverently and\nsaluted the child; to whom he had given the name of their mother.\n
+==================================================================
+4300 ok 1244203 us 4508
+HEAD: — I —\n\n[ 1 ]\n\nStately, plump Buck Mulligan came from the stairhead, bearing a bowl of\nlather on which a mirror and a razor lay crossed. A yellow\ndressinggown, ungirdled, was sustained gently behind hi
+TAIL: first I put my arms around him yes and drew him down to me so he could\nfeel my breasts all perfume yes and his heart was going like mad and\nyes I said yes I will Yes.\n\nTrieste-Zurich-Paris\n\n1914-1921\n
+==================================================================
+351 ok 1143523 us 0
+HEAD: Of Human Bondage\n\nby W. Somerset Maugham\n\nI\n\nThe day broke gray and dull. The clouds hung heavily, and there was a\nrawness in the air that suggested snow. A woman servant came into a\nroom in which a c
+TAIL: the gallery. They stood for a moment at the balustrade and looked at\nTrafalgar Square. Cabs and omnibuses hurried to and fro, and crowds\npassed, hastening in every direction, and the sun was shining.\n
+==================================================================
+1906 ok 366498 us 0
+HEAD: CHAPTER I. WASTE LANDS\n\nIf the reader will excuse me, I will say nothing of my antecedents, nor\nof the circumstances which led me to leave my native country; the\nnarrative would be tedious to him and 
+TAIL: nicians, and of any\nextraordinary exhibitions of mechanical sagacity and eccentricity that\nI can meet with—not as believing in the Erewhonian Professor’s theory,\nbut from the interest of the subject.\n
